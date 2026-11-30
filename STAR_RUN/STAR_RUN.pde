@@ -13,11 +13,20 @@ F --> Laser
 
 */ //==================================================================================
 
+Astroid rock;
+
 void setup () {
   size (600, 600);
+  rock = new Astroid();
 }
 
 void draw () {
   background (200);
 
+  rock.display();
+  println(rock.lane);
+}
+
+void mouseClicked(){
+  rock.laneMath();
 }
