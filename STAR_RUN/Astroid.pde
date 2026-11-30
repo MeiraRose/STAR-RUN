@@ -16,7 +16,7 @@ class Astroid {
 
   void display() {
 
-    //circle(position.x, lane-300, 50); //placeholder
+    circle(position.x, lane-300, 50); //placeholder
     
   } //end of display
 
