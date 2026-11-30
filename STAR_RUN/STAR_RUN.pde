@@ -42,3 +42,7 @@ void mouseClicked(){
   rock.laneMath();
   rock.position.x = width-150;
 }
+
+void keyPressed(){
+  angle = angle + 15;
+}

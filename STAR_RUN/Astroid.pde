@@ -8,6 +8,7 @@ class Astroid {
   PVector acceleration = new PVector(-0.00001,0); 
   //Scaling of the game, as the game goes on this scales the speed of astroids
 
+  
   Astroid () {
     laneMath();
   } //end of constructor
@@ -15,7 +16,8 @@ class Astroid {
 
   void display() {
 
-    circle(position.x, lane-300, 50); //placeholder
+    //circle(position.x, lane-300, 50); //placeholder
+    
   } //end of display
 
   void move() {
@@ -34,5 +36,10 @@ class Astroid {
     //lane 1 = 100
     //lane 2 = 300
     //lane 3 = 500
+    
   } //end of laneMath
+  
+  void generateMesh(){
+    
+  } //end of generateMesh
 } //end of class
