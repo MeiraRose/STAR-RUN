@@ -14,14 +14,12 @@ F --> Laser
 */ //==================================================================================
 
 Astroid rock;
-GenerateMesh mesh;
 
 float angle = 0;
 
 void setup () {
   size (600, 600);
   rock = new Astroid();
-  mesh = new GenerateMesh();
 }
 
 void draw () {
@@ -35,7 +33,6 @@ void draw () {
 
   rock.display();
   rock.move();
-  mesh.display();
   println(rock.lane);
   
   popMatrix();

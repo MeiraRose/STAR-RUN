@@ -1,5 +1,4 @@
 class Astroid {
-  GenerateMesh mesh;
   int lane = 2; //used to calculate which lane astroids should spawn in
 
   PVector position = new PVector(width +50, 0); //beggining position of astroids
@@ -10,16 +9,15 @@ class Astroid {
 
 
   Astroid () {
-    //PVector origin = new PVector (width/2, height/2);
-    //mesh = new GenerateMesh(origin);
+
     laneMath();
   } //end of constructor
 
 
   void display() {
 
-    //mesh.display();
-    //circle(position.x, lane-300, 50); //placeholder
+    generateMesh(position.x, lane, 18, 100);
+    circle(position.x, lane, 50); //placeholder
   } //end of display
 
   void move() {
@@ -28,8 +26,8 @@ class Astroid {
   }
 
   void laneMath() {
-
-    lane = (200*(int(constrain(random (1, 4), 1, 3)))-100);
+    int screenOffset = 300;
+    lane = (200*(int(constrain(random (1, 4), 1, 3)))-100) - screenOffset;
 
     //Math to randomly select a "lane" or a third of the screen to spawn an astroid in,
     //We get a constrained random number between 1 and 3, then add it to the function
@@ -40,30 +38,20 @@ class Astroid {
     //lane 3 = 500
   } //end of laneMath
 
-  void generateMesh() {
+  //generateMesh is used to get a random astroid shape everytime
+  //generateMesh takes an x and y position, as well as a number of nodes and a size,
+  //representing the distance between nodes from center before offset
+  void generateMesh(float xPos, float yPos, int numPoints, float size) {
+
+    float pointSize = 5; //debug tool: node size for node display
+
+    for (float i = 0; i < TWO_PI; i = i + TWO_PI/numPoints) {
+
+      float x = (size * cos(i) + xPos); //gets the x value of nodes
+      float y = (size * sin(i) + yPos); //gets the y value of nodes
+
+      circle(x, y, pointSize); //debug tool: display nodes
+      
+    } //end of for loop
   } //end of generateMesh
 } //end of class
-
-class GenerateMesh {
-
-  int numPoints = 16;
-  float radius = 50;
-  
-  GenerateMesh() {
-    
-    }
-    void display() {
-      //PVector pos = origin.copy();
-    PVector pos = new PVector (0,0);
-    float xPos = cos(-4.71);
-    float yPos = sin(-4.71);
-    
-    circle(xPos, yPos, 20);
-    
-    for (int i = 0; i < 50; i++) {
-      noStroke();
-      fill(255);
-      circle(i * xPos + pos.x, i * yPos + pos.y, 5);
-    }
-  }
-}
