@@ -15,18 +15,30 @@ F --> Laser
 
 Astroid rock;
 
+float angle = 0;
+
 void setup () {
   size (600, 600);
   rock = new Astroid();
 }
 
 void draw () {
+  pushMatrix();
+  
+  translate(width/2, height/2);
+  rotate(radians(angle));
+
+  
   background (200);
 
   rock.display();
+  rock.move();
   println(rock.lane);
+  
+  popMatrix();
 }
 
 void mouseClicked(){
   rock.laneMath();
+  rock.position.x = width-150;
 }
