@@ -52,25 +52,37 @@ class Astroid {
     //lane 3 = 500
   } //end of laneMath
 
-  //generateMesh is used to get a random astroid shape everytime
-  //generateMesh takes an x and y position, as well as a number of nodes and a size,
-  //representing the distance between nodes from center before offset
+/* //===================================================================================
+                                      Mesh Generation
+generateMesh is used to get a random astroid shape everytime
+generateMesh takes an x and y position, as well as a number of nodes and a size,
+representing the distance between nodes from center before offset
+*/ //===================================================================================
   void generateMesh(float xPos, float yPos, int numPoints, float size) {
 
-    float pointSize = 5; //debug tool: node size for node display
+    //float pointSize = 5; //debug tool: node size for node display
 
+    fill(140);
+    
+    beginShape(); //Begining to draw Astroid
+    
     int thing = 0;
     
-    for (float i = 0; i < TWO_PI; i = i + TWO_PI/numPoints) {
+    for (float i = 1; i < TWO_PI; i = i + TWO_PI/numPoints) {
 
-      thing = int(map(i, 0, TWO_PI, 0, numPoints -1));
+      thing = int(map(i, 0, TWO_PI, 0, numPoints -1)); //mapping i to the amount of nodes
       
       float x = (numbers[thing] * size * cos(i) + xPos); //gets the x value of nodes
       float y = (numbers[thing] * size * sin(i) + yPos); //gets the y value of nodes
       
-      circle(x, y, pointSize); //debug tool: display nodes
+      //circle(x, y, pointSize); //debug tool: display nodes
       
+      vertex(x, y);
+
       //println(offset(i, numPoints));
     } //end of for loop
+    
+    endShape(CLOSE); // ends drawing of Astroid
+    
   } //end of generateMesh
 } //end of class
