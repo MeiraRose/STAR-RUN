@@ -2,12 +2,13 @@ class Astroid {
   int lane = 2; //used to calculate which lane astroids should spawn in
   float offsetRNG = 1;
   float variance = 1;
+  color c = 1;
   
   float baseSize = 30;
-  int numPoints = int(random(6,19));
+  int numPoints = int(random(10,19));
   
   PVector position = new PVector(width/2, 0); //beggining position of astroids
-  PVector velocity = new PVector(random(-1.8, -1), 0); //velocity of astroids
+  PVector velocity = new PVector(random(-1.6, -1.4), 0); //velocity of astroids
 
   PVector acceleration = new PVector(-0.00001, 0);
   //Scaling of the game, as the game goes on this scales the speed of astroids
@@ -17,19 +18,18 @@ class Astroid {
   Astroid () {
     laneMath();
     variance = random(1,2);
+    c = color(random(60), random(50), random(100));
 
     for (int i = 0; i < numbers.length; i++){
       numbers[i] = random(1.4, 2);
     } //end of for loop
-    
-    //println(numbers[4]);
-    
+
   } //end of constructor
 
 
   void display() {
 
-    generateMesh(position.x, lane, numPoints, baseSize * variance);
+    generateMesh(position.x, lane, numPoints, baseSize * variance, c);
     //circle(position.x, lane, 50); //placeholder
   } //end of display
 
@@ -58,12 +58,13 @@ generateMesh is used to get a random astroid shape everytime
 generateMesh takes an x and y position, as well as a number of nodes and a size,
 representing the distance between nodes from center before offset
 */ //===================================================================================
-  void generateMesh(float xPos, float yPos, int numPoints, float size) {
+  void generateMesh(float xPos, float yPos, int numPoints, float size, color c) {
 
     //float pointSize = 5; //debug tool: node size for node display
 
-    fill(140);
+    fill(c);
     
+    pushMatrix();
     beginShape(); //Begining to draw Astroid
     
     int thing = 0;
@@ -83,6 +84,6 @@ representing the distance between nodes from center before offset
     } //end of for loop
     
     endShape(CLOSE); // ends drawing of Astroid
-    
+    popMatrix();
   } //end of generateMesh
 } //end of class
