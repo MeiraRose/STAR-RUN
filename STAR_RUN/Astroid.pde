@@ -1,23 +1,36 @@
 class Astroid {
   int lane = 2; //used to calculate which lane astroids should spawn in
   float offsetRNG = 1;
-
+  float variance = 1;
+  
+  float baseSize = 30;
+  int numPoints = int(random(6,19));
+  
   PVector position = new PVector(width/2, 0); //beggining position of astroids
   PVector velocity = new PVector(random(-1.8, -1), 0); //velocity of astroids
 
   PVector acceleration = new PVector(-0.00001, 0);
   //Scaling of the game, as the game goes on this scales the speed of astroids
 
+  float [] numbers = new float[numPoints];
 
   Astroid () {
     laneMath();
+    variance = random(1,2);
+
+    for (int i = 0; i < numbers.length; i++){
+      numbers[i] = random(1.4, 2);
+    } //end of for loop
+    
+    //println(numbers[4]);
+    
   } //end of constructor
 
 
   void display() {
 
-    generateMesh(position.x, lane, 18, 100);
-    circle(position.x, lane, 50); //placeholder
+    generateMesh(position.x, lane, numPoints, baseSize * variance);
+    //circle(position.x, lane, 50); //placeholder
   } //end of display
 
   void move() {
@@ -46,35 +59,18 @@ class Astroid {
 
     float pointSize = 5; //debug tool: node size for node display
 
+    int thing = 0;
+    
     for (float i = 0; i < TWO_PI; i = i + TWO_PI/numPoints) {
-      
-      float x = (size * cos(i) + xPos); //gets the x value of nodes
-      float y = (size * sin(i) + yPos); //gets the y value of nodes
 
-      //circle(x, y, pointSize); //debug tool: display nodes
+      thing = int(map(i, 0, TWO_PI, 0, numPoints -1));
       
-      println(offset(i, numPoints));
+      float x = (numbers[thing] * size * cos(i) + xPos); //gets the x value of nodes
+      float y = (numbers[thing] * size * sin(i) + yPos); //gets the y value of nodes
+      
+      circle(x, y, pointSize); //debug tool: display nodes
+      
+      //println(offset(i, numPoints));
     } //end of for loop
-    
-    
-    float [] numbers = new float[numPoints];
-    
-    for (int i = 0; i < numbers.length; i++){
-      numbers[i] = random(1, 2);
-    } //end of for loop
-    println(numbers[4]);
   } //end of generateMesh
-
-  float offset(float i, int numPoints) {
-    float offsetPar = 1;
-
-    offsetPar = (10 * offsetRNG * (i % TWO_PI/numPoints)) % offsetRNG;
-
-    return offsetPar;
-  } //end of offset
-
-  void randomizer() {
-    offsetRNG = random(1, 5); //random number as the base of the offset
-    
-  } //end of randomizer
 } //end of class
