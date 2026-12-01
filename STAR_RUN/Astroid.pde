@@ -1,5 +1,7 @@
 class Astroid {
   int lane = 2; //used to calculate which lane astroids should spawn in
+  int pLane = 1;
+  
   float offsetRNG = 1;
   float variance = 1;
   color c = 1;
@@ -7,7 +9,7 @@ class Astroid {
   float baseSize = 30;
   int numPoints = int(random(10,19));
   
-  PVector position = new PVector(width/2, 0); //beggining position of astroids
+  PVector position = new PVector(width/2 + 100, 0); //beggining position of astroids
   PVector velocity = new PVector(random(-1.6, -1.4), 0); //velocity of astroids
 
   PVector acceleration = new PVector(-0.00001, 0);
@@ -28,7 +30,9 @@ class Astroid {
 
 
   void display() {
-
+        
+    println(lane + " lane");
+    println(pLane + " pLane");
     generateMesh(position.x, lane, numPoints, baseSize * variance, c);
     //circle(position.x, lane, 50); //placeholder
   } //end of display
@@ -42,14 +46,14 @@ class Astroid {
 
     int screenOffset = 300;
     lane = (200*(int(constrain(random (1, 4), 1, 3)))-100) - screenOffset;
-
+    
     //Math to randomly select a "lane" or a third of the screen to spawn an astroid in,
     //We get a constrained random number between 1 and 3, then add it to the function
     // 200x - 100 to output the middle of each lane.
 
-    //lane 1 = 100
-    //lane 2 = 300
-    //lane 3 = 500
+    //lane 1 = 100 //with translate = -200
+    //lane 2 = 300 //with translate = 0
+    //lane 3 = 500 //with translate = 200
   } //end of laneMath
 
 /* //===================================================================================
