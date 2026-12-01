@@ -12,14 +12,17 @@ D --> Right
 F --> Laser
 
 */ //==================================================================================
-
-Astroid rock;
+ArrayList <Astroid> rocks;
 
 float angle = 0;
 
 void setup () {
   size (600, 600);
-  rock = new Astroid();
+  rocks = new ArrayList <Astroid>();
+  
+  for (int i = 0; i < 1 ; i++){
+    rocks.add(new Astroid());
+  }
 }
 
 void draw () {
@@ -27,20 +30,20 @@ void draw () {
   
   translate(width/2, height/2);
   rotate(radians(angle));
-
   
   background (200);
 
-  rock.display();
-  rock.move();
-  println(rock.lane);
-  
+  for (int i = 0; i < rocks.size() ; i++){
+    Astroid r = rocks.get(i);
+    r.display();
+    r.move();
+  }
   popMatrix();
 }
 
 void mouseClicked(){
-  rock.laneMath();
-  rock.position.x = width/2;
+  //rock.laneMath();
+  //rock.position.x = width/2;
 }
 
 void keyPressed(){

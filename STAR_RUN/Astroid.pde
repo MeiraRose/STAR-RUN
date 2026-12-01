@@ -48,13 +48,21 @@ class Astroid {
 
     for (float i = 0; i < TWO_PI; i = i + TWO_PI/numPoints) {
       
-      float x = (offset(i, numPoints) * size * cos(i) + xPos); //gets the x value of nodes
-      float y = (offset(i, numPoints) * size * sin(i) + yPos); //gets the y value of nodes
+      float x = (size * cos(i) + xPos); //gets the x value of nodes
+      float y = (size * sin(i) + yPos); //gets the y value of nodes
 
-      circle(x, y, pointSize); //debug tool: display nodes
+      //circle(x, y, pointSize); //debug tool: display nodes
       
       println(offset(i, numPoints));
     } //end of for loop
+    
+    
+    float [] numbers = new float[numPoints];
+    
+    for (int i = 0; i < numbers.length; i++){
+      numbers[i] = random(1, 2);
+    } //end of for loop
+    println(numbers[4]);
   } //end of generateMesh
 
   float offset(float i, int numPoints) {
