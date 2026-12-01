@@ -40,7 +40,7 @@ void draw () {
 
 void mouseClicked(){
   rock.laneMath();
-  rock.position.x = width-150;
+  rock.position.x = width/2;
 }
 
 void keyPressed(){

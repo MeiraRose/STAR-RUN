@@ -1,7 +1,8 @@
 class Astroid {
   int lane = 2; //used to calculate which lane astroids should spawn in
+  float offsetRNG = 1;
 
-  PVector position = new PVector(width +50, 0); //beggining position of astroids
+  PVector position = new PVector(width/2, 0); //beggining position of astroids
   PVector velocity = new PVector(random(-1.8, -1), 0); //velocity of astroids
 
   PVector acceleration = new PVector(-0.00001, 0);
@@ -9,7 +10,6 @@ class Astroid {
 
 
   Astroid () {
-
     laneMath();
   } //end of constructor
 
@@ -26,6 +26,7 @@ class Astroid {
   }
 
   void laneMath() {
+
     int screenOffset = 300;
     lane = (200*(int(constrain(random (1, 4), 1, 3)))-100) - screenOffset;
 
@@ -46,12 +47,26 @@ class Astroid {
     float pointSize = 5; //debug tool: node size for node display
 
     for (float i = 0; i < TWO_PI; i = i + TWO_PI/numPoints) {
-
-      float x = (size * cos(i) + xPos); //gets the x value of nodes
-      float y = (size * sin(i) + yPos); //gets the y value of nodes
+      
+      float x = (offset(i, numPoints) * size * cos(i) + xPos); //gets the x value of nodes
+      float y = (offset(i, numPoints) * size * sin(i) + yPos); //gets the y value of nodes
 
       circle(x, y, pointSize); //debug tool: display nodes
       
+      println(offset(i, numPoints));
     } //end of for loop
   } //end of generateMesh
+
+  float offset(float i, int numPoints) {
+    float offsetPar = 1;
+
+    offsetPar = (10 * offsetRNG * (i % TWO_PI/numPoints)) % offsetRNG;
+
+    return offsetPar;
+  } //end of offset
+
+  void randomizer() {
+    offsetRNG = random(1, 5); //random number as the base of the offset
+    
+  } //end of randomizer
 } //end of class
