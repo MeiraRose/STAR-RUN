@@ -30,11 +30,12 @@ class Astroid {
 
 
   void display() {
-        
-    println(lane + " lane");
-    println(pLane + " pLane");
+
     generateMesh(position.x, lane, numPoints, baseSize * variance, c);
-    //circle(position.x, lane, 50); //placeholder
+    
+    //fill(255);
+    //circle(position.x, lane, 5); //debug tool: shows center of astroid
+    
   } //end of display
 
   void move() {
