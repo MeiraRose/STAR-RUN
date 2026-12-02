@@ -30,11 +30,12 @@ class Astroid {
 
 
   void display() {
-        
-    println(lane + " lane");
-    println(pLane + " pLane");
+    
     generateMesh(position.x, lane, numPoints, baseSize * variance, c);
-    //circle(position.x, lane, 50); //placeholder
+    
+    //fill(255);
+    //circle(position.x, lane, 5); //debug tool: shows center of astroid
+    
   } //end of display
 
   void move() {
@@ -43,9 +44,21 @@ class Astroid {
   }
 
   void laneMath() {
-
+    
     int screenOffset = 300;
-    lane = (200*(int(constrain(random (1, 4), 1, 3)))-100) - screenOffset;
+    int laneCalc = 0;
+    laneCalc = (200*(int(constrain(random (1, 4), 1, 3)))-100) - screenOffset;
+    println(laneCalc + " Calc");
+    
+    lane = laneCalc;
+    
+    println(lane + " lane");
+    
+    pLane = lane;
+    println(pLane + " prev");
+    
+    
+    
     
     //Math to randomly select a "lane" or a third of the screen to spawn an astroid in,
     //We get a constrained random number between 1 and 3, then add it to the function

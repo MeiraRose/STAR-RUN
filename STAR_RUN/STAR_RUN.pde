@@ -48,6 +48,10 @@ void draw () {
   fill(255, 60);
   for (int i = 0; i < rocks.size(); i++) {
     Astroid r = rocks.get(i);
+    if (r.lane == r.pLane){
+      r.lane = r.lane + 200;
+      println("I worked");
+    }
     r.display();
     r.move();
   }
