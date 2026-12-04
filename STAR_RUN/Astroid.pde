@@ -12,7 +12,7 @@ class Astroid {
   PVector position = new PVector(width/2 + 100, 0); //beggining position of astroids
   PVector velocity = new PVector(random(-1.6, -1.4), 0); //velocity of astroids
 
-  PVector acceleration = new PVector(-0.00001, 0);
+  PVector acceleration = new PVector(0, 0);
   //Scaling of the game, as the game goes on this scales the speed of astroids
 
   float [] numbers = new float[numPoints];
@@ -33,8 +33,8 @@ class Astroid {
 
     generateMesh(position.x, lane, numPoints, baseSize * variance, c);
     
-    //fill(255);
-    //circle(position.x, lane, 5); //debug tool: shows center of astroid
+    fill(255);
+    circle(position.x, lane, 5); //debug tool: shows center of astroid
     
   } //end of display
 
@@ -84,7 +84,25 @@ representing the distance between nodes from center before offset
       //circle(x, y, pointSize); //debug tool: display nodes
       
       vertex(x, y);
+      
+      
+      println(x + " X");
+      println(y + " Y");
+      
+      fill(255);
+      stroke(255);
+      circle(x, y, 5);
+      stroke(0);
+      fill(c);
 
+      if (dist(mouseX - 300, mouseY - 300, position.x, lane) <=
+      abs(dist(x,y, position.x, lane))){
+        //fill(255);
+        circle(position.x, lane + 200 ,abs(dist(x,y, position.x, lane)));
+        //fill(255,0,0);
+      
+      }
+      
       //println(offset(i, numPoints));
     } //end of for loop
     

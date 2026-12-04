@@ -33,7 +33,7 @@ void draw () {
   spawn = spawn + 1;
 
   if (spawn >= 120) {
-    rocks.add(new Astroid());
+    //rocks.add(new Astroid());
     spawn = 0;
   } else if (rocks.size() > 7) {
     rocks.remove(0);
@@ -44,7 +44,7 @@ void draw () {
   translate(width/2, height/2);
   rotate(radians(angle));
 
-  background (200);
+  background (80);
   fill(255, 60);
   for (int i = 0; i < rocks.size(); i++) {
     Astroid r = rocks.get(i);
@@ -56,11 +56,20 @@ void draw () {
 
 void mouseClicked() {
   //rock.laneMath();
-  //rock.position.x = width/2;
-  rocks.add(new Astroid());
-  if (rocks.size() > 7) {
-    rocks.remove(0);
+  //rocks.position.x = width/2;
+  //rocks.add(new Astroid());
+  //if (rocks.size() > 7) {
+  //  rocks.remove(0);
+  //}
+  
+  for (int i = 0; i < rocks.size(); i++) {
+    Astroid r = rocks.get(i);
+    r.velocity.x = 0;
+    
   }
+  
+  println(mouseX);
+  println(mouseY);
 }
 
 void keyPressed() {
