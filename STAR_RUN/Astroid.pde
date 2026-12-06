@@ -1,6 +1,8 @@
 class Astroid {
   int lane = 2; //used to calculate which lane astroids should spawn in
   int pLane = 1;
+  int hitBox = 0;
+  int baseC =1;
   
   float offsetRNG = 1;
   float variance = 1;
@@ -30,7 +32,7 @@ class Astroid {
 
 
   void display() {
-
+    
     generateMesh(position.x, lane, numPoints, baseSize * variance, c);
     
     fill(255);
@@ -41,6 +43,8 @@ class Astroid {
   void move() {
     position.add(velocity);
     velocity.add(acceleration);
+    
+    hitCheck();
   }
 
   void laneMath() {
@@ -74,39 +78,56 @@ representing the distance between nodes from center before offset
     
     int thing = 0;
     
-    for (float i = 1; i < TWO_PI; i = i + TWO_PI/numPoints) {
+    for (float i = 0.1; i < (TWO_PI); i = i + (TWO_PI/numPoints)) {
 
       thing = int(map(i, 0, TWO_PI, 0, numPoints -1)); //mapping i to the amount of nodes
       
       float x = (numbers[thing] * size * cos(i) + xPos); //gets the x value of nodes
       float y = (numbers[thing] * size * sin(i) + yPos); //gets the y value of nodes
       
-      //circle(x, y, pointSize); //debug tool: display nodes
+      float j = (int(((i)*numPoints)/TWO_PI));
+      //println(i);
       
+      if (j%2 == 1){
       vertex(x, y);
+      } else if (j%2 == 0){
+        vertex(x, y);
+      }
       
+      //println(dist(x,y,position.x,lane));
+      //println(x + " X");
+      //println(y + " Y");
+      //println(j);
+      //println(j%2);
       
-      println(x + " X");
-      println(y + " Y");
-      
-      fill(255);
+      fill(0,0,255);
       stroke(255);
       circle(x, y, 5);
+      fill(255,0,0);
       stroke(0);
       fill(c);
 
-      if (dist(mouseX - 300, mouseY - 300, position.x, lane) <=
-      abs(dist(x,y, position.x, lane))){
-        //fill(255);
-        circle(position.x, lane + 200 ,abs(dist(x,y, position.x, lane)));
-        //fill(255,0,0);
-      
-      }
-      
-      //println(offset(i, numPoints));
     } //end of for loop
     
+    
     endShape(CLOSE); // ends drawing of Astroid
+    
+    baseC = get(mouseX, mouseY);
+    hitBox =(get(0,0));
+    int gg = (get(0,0));
+    
+    //println(hitBox);
+    circle(0,0, 20);
+    
+    //println(baseC);
+    println(gg);
     popMatrix();
   } //end of generateMesh
+  
+  void hitCheck() {
+    if ( hitBox == baseC ){
+      //rect(0,0, 500,500);
+    }
+
+  }
 } //end of class
