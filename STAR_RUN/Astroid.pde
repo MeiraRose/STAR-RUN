@@ -2,7 +2,7 @@ class Astroid {
   int lane = 2; //used to calculate which lane astroids should spawn in
   int pLane = 1;
   int hitBox = 0;
-  int baseC =1;
+  int baseC =0;
   
   float offsetRNG = 1;
   float variance = 1;
@@ -35,8 +35,8 @@ class Astroid {
     
     generateMesh(position.x, lane, numPoints, baseSize * variance, c);
     
-    fill(255);
-    circle(position.x, lane, 5); //debug tool: shows center of astroid
+    //fill(255);
+    //circle(position.x, lane, 5); //debug tool: shows center of astroid
     
   } //end of display
 
@@ -44,7 +44,7 @@ class Astroid {
     position.add(velocity);
     velocity.add(acceleration);
     
-    hitCheck();
+    checkHit();
   }
 
   void laneMath() {
@@ -73,7 +73,6 @@ representing the distance between nodes from center before offset
 
     fill(c);
     
-    pushMatrix();
     beginShape(); //Begining to draw Astroid
     
     int thing = 0;
@@ -93,41 +92,33 @@ representing the distance between nodes from center before offset
       } else if (j%2 == 0){
         vertex(x, y);
       }
-      
-      //println(dist(x,y,position.x,lane));
-      //println(x + " X");
-      //println(y + " Y");
-      //println(j);
-      //println(j%2);
-      
-      fill(0,0,255);
-      stroke(255);
-      circle(x, y, 5);
-      fill(255,0,0);
-      stroke(0);
-      fill(c);
 
+      //fill(255,0,0);
     } //end of for loop
-    
-    
+
     endShape(CLOSE); // ends drawing of Astroid
     
-    baseC = get(mouseX, mouseY);
-    hitBox =(get(0,0));
-    int gg = (get(0,0));
+    //println(lane + "  lane");
+    //println(position.x + "  x");
     
+    int getX = int(map((position.x), -400, 400, 0, 600));
+    int getY = lane+300;
+    
+    if(position.x <= 200) {
+    baseC = get(getX, getY);
+    hitBox = get(mouseX,mouseY);
+    }
+    println(baseC);
     //println(hitBox);
-    circle(0,0, 20);
-    
-    //println(baseC);
-    println(gg);
-    popMatrix();
   } //end of generateMesh
   
-  void hitCheck() {
-    if ( hitBox == baseC ){
-      //rect(0,0, 500,500);
+  void checkHit (){
+    
+    if ( baseC == hitBox) {
+      fill(255,0,0);
+      circle(mouseX-300, mouseY-300, 10);
+      //println("i worked" + mouseX);
     }
-
-  }
+    
+  } // end of checkHit
 } //end of class

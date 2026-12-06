@@ -18,7 +18,7 @@ float angle = 0;
 float spawn = 1;
 
 void setup () {
-  frameRate(60);
+  frameRate(120);
   size (600, 600);
   
   rocks = new ArrayList <Astroid>();
@@ -32,10 +32,10 @@ void draw () {
 
   spawn = spawn + 1;
 
-  if (spawn >= 120) {
+  if (spawn >= 260) {
     //rocks.add(new Astroid());
     spawn = 0;
-  } else if (rocks.size() > 7) {
+  } else if (rocks.size() > 2) {
     rocks.remove(0);
   }
 
@@ -51,6 +51,7 @@ void draw () {
     r.display();
     r.move();
   }
+
   popMatrix();
 }
 
@@ -68,10 +69,16 @@ void mouseClicked() {
     
   }
   
-  println(mouseX);
-  println(mouseY);
+  //println(mouseX);
+  //println(mouseY);
 }
 
 void keyPressed() {
-  angle = angle + 15;
+  //angle = angle + 15;
+  
+  for (int i = 0; i < rocks.size(); i++) {
+    Astroid r = rocks.get(i);
+    r.velocity.x = -2;
+    
+  }
 }
