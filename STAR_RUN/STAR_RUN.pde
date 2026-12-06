@@ -33,9 +33,9 @@ void draw () {
   spawn = spawn + 1;
 
   if (spawn >= 260) {
-    //rocks.add(new Astroid());
+    rocks.add(new Astroid());
     spawn = 0;
-  } else if (rocks.size() > 2) {
+  } else if (rocks.size() > 6) {
     rocks.remove(0);
   }
 

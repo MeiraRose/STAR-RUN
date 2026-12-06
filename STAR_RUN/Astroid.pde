@@ -1,3 +1,5 @@
+PShape astroid;
+
 class Astroid {
   int lane = 2; //used to calculate which lane astroids should spawn in
   int pLane = 1;
@@ -33,8 +35,11 @@ class Astroid {
 
   void display() {
     
-    generateMesh(position.x, lane, numPoints, baseSize * variance, c);
+    generateMesh(position.x, lane, numPoints, baseSize * variance);
     
+    fill(c);
+    astroid.setFill(c);
+    shape(astroid);
     //fill(255);
     //circle(position.x, lane, 5); //debug tool: shows center of astroid
     
@@ -67,11 +72,12 @@ generateMesh is used to get a random astroid shape everytime
 generateMesh takes an x and y position, as well as a number of nodes and a size,
 representing the distance between nodes from center before offset
 */ //===================================================================================
-  void generateMesh(float xPos, float yPos, int numPoints, float size, color c) {
+  void generateMesh(float xPos, float yPos, int numPoints, float size) {
 
     //float pointSize = 5; //debug tool: node size for node display
 
-    fill(c);
+    astroid = createShape();
+    astroid.beginShape();
     
     beginShape(); //Begining to draw Astroid
     
@@ -93,19 +99,21 @@ representing the distance between nodes from center before offset
         vertex(x, y);
       }
 
-      //fill(255,0,0);
+      fill(255,0,0);
     } //end of for loop
 
     endShape(CLOSE); // ends drawing of Astroid
     
+    astroid.endShape(CLOSE);
+    
     //println(lane + "  lane");
     //println(position.x + "  x");
     
-    int getX = int(map((position.x), -400, 400, 0, 600));
-    int getY = lane+300;
+    //int getX = int(map((position.x), -400, 400, 0, 600));
+    //int getY = lane+300;
     
     if(position.x <= 200) {
-    baseC = get(getX, getY);
+    //baseC = get(getX, getY);
     hitBox = get(mouseX,mouseY);
     }
     println(baseC);
@@ -114,7 +122,7 @@ representing the distance between nodes from center before offset
   
   void checkHit (){
     
-    if ( baseC == hitBox) {
+    if ( -65536 == hitBox) {
       fill(255,0,0);
       circle(mouseX-300, mouseY-300, 10);
       //println("i worked" + mouseX);
