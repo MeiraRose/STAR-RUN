@@ -13,9 +13,11 @@
  
  *///==================================================================================
 ArrayList <Astroid> rocks;
+ArrayList <PowerUp> powers;
 
 float angle = 0;
 float spawn = 1;
+float pSpawnRng = 1;
 
 void setup () {
   frameRate(120);
@@ -25,6 +27,12 @@ void setup () {
 
   for (int i = 0; i < 1; i++) {
     rocks.add(new Astroid());
+  }
+  
+  powers = new ArrayList <PowerUp>();
+  
+  for (int i = 0; i < 1; i++) {
+    powers.add(new PowerUp());
   }
 }
 
@@ -38,13 +46,29 @@ void draw () {
   } else if (rocks.size() > 7) {
     rocks.remove(0);
   }
+   
+  if (frameCount % (601 * pSpawnRng) >= (600 * pSpawnRng)) {
+    powers.add(new PowerUp());
+    
+    pSpawnRng = random (1.2, 1.8);
+    println(pSpawnRng);
+  } else if (powers.size() > 7) {
+    powers.remove(0);
+  }
 
   pushMatrix();
 
   translate(width/2, height/2);
   rotate(radians(angle));
 
-  background (80);
+  background (200);
+  
+  for (int i = 0; i < powers.size(); i++) {
+    PowerUp p = powers.get(i);
+    p.display();
+    p.move();
+  }
+  
   fill(255, 60);
   for (int i = 0; i < rocks.size(); i++) {
     Astroid r = rocks.get(i);
