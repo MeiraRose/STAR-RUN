@@ -35,11 +35,21 @@ class Astroid {
 
   void display() {
     
-    generateMesh(position.x, lane, numPoints, baseSize * variance);
+    pushMatrix();
+    translate(position.x, lane);
+    
+    rotate(radians(frameCount/8 * velocity.x));
+    
+    generateMesh(0, 0, numPoints, baseSize * variance);
     
     fill(c);
-    astroid.setFill(c);
-    shape(astroid);
+    overlay(0, 0, numPoints, baseSize * variance);
+    
+    popMatrix();
+    //fill(c);
+    //astroid.setFill(c);
+    //shape(astroid, position.x, lane);
+    
     //fill(255);
     //circle(position.x, lane, 5); //debug tool: shows center of astroid
     
@@ -75,9 +85,6 @@ representing the distance between nodes from center before offset
   void generateMesh(float xPos, float yPos, int numPoints, float size) {
 
     //float pointSize = 5; //debug tool: node size for node display
-
-    astroid = createShape();
-    astroid.beginShape();
     
     beginShape(); //Begining to draw Astroid
     
@@ -104,7 +111,6 @@ representing the distance between nodes from center before offset
 
     endShape(CLOSE); // ends drawing of Astroid
     
-    astroid.endShape(CLOSE);
     
     //println(lane + "  lane");
     //println(position.x + "  x");
@@ -119,6 +125,35 @@ representing the distance between nodes from center before offset
     println(baseC);
     //println(hitBox);
   } //end of generateMesh
+  
+  void overlay(float xPos, float yPos, int numPoints, float size){
+    
+    beginShape(); //Begining to draw Astroid
+    
+    int thing = 0;
+    
+    for (float i = 0.1; i < (TWO_PI); i = i + (TWO_PI/numPoints)) {
+
+      thing = int(map(i, 0, TWO_PI, 0, numPoints -1)); //mapping i to the amount of nodes
+      
+      float x = (numbers[thing] * size * cos(i) + xPos); //gets the x value of nodes
+      float y = (numbers[thing] * size * sin(i) + yPos); //gets the y value of nodes
+      
+      float j = (int(((i)*numPoints)/TWO_PI));
+      //println(i);
+      
+      if (j%2 == 1){
+      vertex(x, y);
+      } else if (j%2 == 0){
+        vertex(x, y);
+      }
+
+      fill(c);
+    } //end of for loop
+
+    endShape(CLOSE); // ends drawing of Astroid
+    
+  } // end of overlay
   
   void checkHit (){
     
