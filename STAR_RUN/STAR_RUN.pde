@@ -49,9 +49,10 @@ void draw () {
     rocks.remove(0);
   }
 
-  if (frameCount % (601 * pSpawnRng) >= (600 * pSpawnRng)) {
+  if (frameCount % (1201 * pSpawnRng) >= (1200 * pSpawnRng)) {
     powers.add(new PowerUp());
-
+    
+    
     pSpawnRng = random (1.2, 1.8);
     println(pSpawnRng);
   } else if (powers.size() > 7) {
@@ -76,62 +77,33 @@ void draw () {
   fill(255, 60);
   for (int i = 0; i < rocks.size(); i++) {
     Astroid r = rocks.get(i);
-    r.display();
+    r.display(ship.position.x, ship.position.y);
     r.move();
+    
+    if (r.hit == true) {
+      fill(255, 0, 0);
+      circle(r.position.x, r.lane, 10);
+      r.hit = false;
+    }
+    
   }
 
   ship.display();
   ship.move();
   ship.acceleration.y = 0;
   ship.acceleration.x = 0;
-  println(ship.acceleration.y);
+  
+  //println(ship.velocity.y);
 
   popMatrix();
 }
 
 void mouseClicked() {
-  //rock.laneMath();
-  //rocks.position.x = width/2;
-  //rocks.add(new Astroid());
-  //if (rocks.size() > 7) {
-  //  rocks.remove(0);
-  //}
-
-  //for (int i = 0; i < rocks.size(); i++) {
-  //  Astroid r = rocks.get(i);
-  //  r.velocity.x = 0;
-  //}
-
-  //println(mouseX);
-  //println(mouseY);
+  //angle = angle + 5;
 }
 
-void keyPressed() {
-  //angle = angle + 15;
 
-  //for (int i = 0; i < rocks.size(); i++) {
-  //  Astroid r = rocks.get(i);
-  //  r.velocity.x = -2;
-  //}
-
-
-  //go up
-  if (key == 'w') {
-    //ship.acceleration.y = 0;
-    ship.acceleration.y = constrain(ship.acceleration.y - 0.1, 0, 0.3);
-    ship.velocity.y = ship.velocity.y - 0.1;
-  }
-  //go down
-  if (key == 's') {
-    //ship.acceleration.y = 0;
-    ship.acceleration.y = constrain(ship.acceleration.y + 0.1, 0, 0.3);
-    ship.velocity.y = ship.velocity.y + 0.1;
-  }
-} //end of keyPressed
 
 void keyReleased() {
-  //if (key == 'w') {
-  //  //ship.acceleration.y = 0;
-  //  //ship.velocity.y = constrain((ship.velocity.y +1), -300, 300);
-  //}
+  
 } //end of keyReleased
