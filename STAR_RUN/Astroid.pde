@@ -122,7 +122,7 @@ representing the distance between nodes from center before offset
     //baseC = get(getX, getY);
     hitBox = get(mouseX,mouseY);
     }
-    println(baseC);
+    //println(baseC);
     //println(hitBox);
   } //end of generateMesh
   
