@@ -4,7 +4,9 @@ class StarShip {
   PVector velocity = new PVector(0, 0); //velocity of the ship
 
   PVector acceleration = new PVector(0, 0); //movement will be done through acceleration
-
+  
+  float parrySpin = 0;
+  
   StarShip() {
   } //end of constructor
 
@@ -14,10 +16,10 @@ class StarShip {
 
     float xpos = position.x;
     float ypos = position.y;
-
+    
     pushMatrix();
     translate(xpos, ypos);
-    rotate(radians(0));
+    rotate(radians(parrySpin));
 
     triangle(-20, -20, -20, +20, +20, 0); //draws the wings
 
@@ -57,7 +59,8 @@ class StarShip {
   } //end of display
 
   void move() {
-
+    
+    aParry();
     border();
 
     position.add(velocity);
@@ -81,4 +84,14 @@ class StarShip {
     position.x = constrain(position.x, -270, 100); //constrain x
     position.y = constrain(position.y, -270, 270); //constrain y
   } //end of border
+  
+  void aParry(){
+    if (parry == true){
+      parrySpin = parrySpin + 15;
+    }
+    if (parrySpin == 360){
+      parry = false;
+      parrySpin = 0;
+    }
+  } //end of aParry
 } // end of StarShip

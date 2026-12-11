@@ -29,6 +29,8 @@ float dashTimer = 0;
 float leftDash = 0;
 float rightDash = 0;
 
+boolean parry = false;
+
 void setup () {
   frameRate(120);
   size (600, 600);
@@ -142,5 +144,10 @@ void keyPressed() {
   //go forwards of ship
   if ((key == 'd') || (key == 'D')) {
     ship.acceleration.x = constrain(ship.acceleration.x + 0.3, 0, 0.4);
+  }
+  
+  //parry
+  if (key == 'f'){
+    parry = true;
   }
 } //end of keyPressed

@@ -46,8 +46,6 @@ class Astroid {
 
 
 
-
-
   void display(float shipX, float shipY) {
 
     pushMatrix();
@@ -66,6 +64,7 @@ class Astroid {
     velocity.add(acceleration);
 
     checkHit();
+    ouch();
   }
 
   void laneMath() {
@@ -84,7 +83,6 @@ class Astroid {
     lane 3 = 500 //with translate = 200
     */ //==================================================================================
   } //end of laneMath
-
 
 
 
@@ -200,5 +198,19 @@ class Astroid {
     if (( -65536 == hitBoxF) || (-65536 == hitBoxL) || (-65536 == hitBoxR)) {
       hit = true;
     }
+    
+    //I-frames when using parry
+    if (parry == true){
+      hit = false;
+    }
   } // end of checkHit
+  
+  void ouch(){
+    //sends astroids back if parried
+    
+    if ((parry == true) && 
+    (dist(position.x, lane, ship.position.x, ship.position.y) <= 90)){
+      acceleration.x = 10;
+    }
+  } //end of ouch
 } //end of class
