@@ -6,7 +6,6 @@ class StarShip {
   PVector acceleration = new PVector(0, 0); //movement will be done through acceleration
 
   StarShip() {
-    
   } //end of constructor
 
   void display() {
@@ -19,27 +18,46 @@ class StarShip {
 
     pushMatrix();
     translate(xpos, ypos);
+    rotate(radians(0));
 
-    triangle(-20, -20, -20, +20, +20, 0);
+    triangle(-20, -20, -20, +20, +20, 0); //draws the wings
 
     fill(255);
 
-    triangle(0, -8, 0, 8, 25, 0);
+    triangle(0, -8, 0, 8, 25, 0); // white lines
 
-    triangle(1, -8, 1, 8, -30, 0);
+    triangle(1, -8, 1, 8, -30, 0);//white lines
 
     stroke(0);
 
-    line(22, 0, -28, 0);
+    line(22, 0, -28, 0); //middle black line
 
     noStroke();
 
     fill(0);
 
-    triangle(12, -4, 12, 4, 25, 0);
+    triangle(12, -4, 12, 4, 25, 0); //middle black part
 
-    triangle(12, -4, 12, 4, -25, 0);
+    triangle(12, -4, 12, 4, -25, 0);//middle black part
 
+    //left dash indicator
+    if ( leftDash == dashTimer) {
+      fill(0, 220, 70);
+      triangle(-18, -13, -12, -6, -5, -7);
+    } else {
+      fill(150, 40, 80);
+      triangle(-18, -13, -12, -6, -5, -7);
+    }
+    //right dash indicator
+    if (rightDash == dashTimer) {
+      fill(0, 220, 70);
+      triangle(-18, 13, -12, 6, -5, 7);
+    } else {
+      fill(150, 40, 80);
+      triangle(-18, 13, -12, 6, -5, 7);
+    }
+
+      //-18 13 -12 6 -5 7
     popMatrix();
   } //end of display
 

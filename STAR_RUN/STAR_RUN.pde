@@ -31,23 +31,14 @@ void setup () {
   size (600, 600);
 
   rocks = new ArrayList <Astroid>();
-
-  for (int i = 0; i < 1; i++) {
-    rocks.add(new Astroid());
-  }
-
   powers = new ArrayList <PowerUp>();
-
-  for (int i = 0; i < 1; i++) {
-    powers.add(new PowerUp());
-  }
 }
 
 void draw () {
 
   spawn = spawn + 1;
   
-  dashTimer = 500;
+  dashTimer = 800;
 
   leftDash = constrain(leftDash + 1, 0, dashTimer);
   rightDash = constrain(rightDash + 1, 0, dashTimer);
@@ -102,22 +93,26 @@ void draw () {
   ship.acceleration.y = 0;
   ship.acceleration.x = 0;
 
-  //println(ship.velocity.y);
-
   popMatrix();
 }
 
 void mouseClicked() {
-
+  // dash cooldowns
+  
+  //left of ship dash 
   if ((mouseButton == LEFT) && ( leftDash == dashTimer)) {
-    ship.position.y = ship.position.y - 10;
-    ship.velocity.y = -2;
+    ship.position.y = ship.position.y - 10; //small instant jump
+    ship.velocity.y = -2; //most of the dash is this
+    
+    //velocity will always approuch 0, this lump sum increase allows for a slow
+    //stop from the dash
 
-    leftDash = 0;
+    leftDash = 0; //reseting the timer
   }
+  //right of ship dash
   if ((mouseButton == RIGHT) && (rightDash == dashTimer)) {
     ship.position.y = ship.position.y + 10;
-    ship.velocity.y = +2;
+    ship.velocity.y = +2; 
 
     rightDash = 0;
   }
