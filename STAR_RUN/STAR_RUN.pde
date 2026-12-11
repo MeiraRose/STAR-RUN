@@ -28,10 +28,14 @@ float dashTimer = 0;
 
 float leftDash = 0;
 float rightDash = 0;
+int trailLength = 0;
 
 boolean parry = false;
 boolean haveParry = false;
+boolean giveParry = false;
 boolean speedBuff = false;
+
+boolean delete = false;
 
 void setup () {
   frameRate(120);
@@ -58,12 +62,13 @@ void draw () {
   }
   
   //powerUps cooldown
-  if (frameCount % (1601 * pSpawnRng) >= (1600 * pSpawnRng)) {
+  if (frameCount % (1601 ) >= (1600 )) {
     powers.add(new PowerUp()); //adding new powerup
-
-    pSpawnRng = random (1.2, 1.8); //a bit of randomness for spawnrate
-  } else if (powers.size() > 7) {
+  } else if (powers.size() > 10) {
     powers.remove(0); //despawn after 7 spawn
+  } else if (delete == true){
+    powers.remove(0);
+    delete = false;
   }
 
   pushMatrix();
@@ -142,14 +147,17 @@ void keyPressed() {
   //go backwards of ship
   if ((key == 'a') || (key == 'A')) {
     ship.acceleration.x = constrain(ship.acceleration.x - 0.3, -0.4, 0);
+    trailLength = trailLength - 10;
   }
   //go forwards of ship
   if ((key == 'd') || (key == 'D')) {
     ship.acceleration.x = constrain(ship.acceleration.x + 0.3, 0, 0.4);
+    trailLength = trailLength + 10;
   }
   
   //parry
   if (((key == 'f') || (key == 'F')) && (haveParry == true)){
     parry = true;
+    haveParry = false;
   }
 } //end of keyPressed
