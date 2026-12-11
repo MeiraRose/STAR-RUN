@@ -2,27 +2,13 @@ class PowerUp {
   int lane = 2;
   int pLane = 1;
 
-  float offsetRNG = 1;
-  float variance = 1;
-  color c = 1;
-
-  float baseSize = 30;
-  int numPoints = int(random(10, 19));
-
   PVector position = new PVector(width/2 + 100, 0);
-  PVector velocity = new PVector(random(-1.6, -1.4), 0);
+  PVector velocity = new PVector(-1.4, 0);
 
-  PVector acceleration = new PVector(-0.00001, 0);
-
-  float [] numbers = new float[numPoints];
+  PVector acceleration = new PVector(-0.0005, 0);
 
   PowerUp() {
     laneMath();
-
-    for (int i = 0; i < numbers.length; i++) {
-      numbers[i] = random(1.4, 2);
-      
-    } //end of for loop
   } //end of constructor
   
   void display() {
@@ -41,4 +27,24 @@ class PowerUp {
     int screenOffset = 300;
     lane = (200*(int(constrain(random (1, 4), 1, 3)))-100) - screenOffset;
   } //end of laneMath
+  
+  void getUpgrade(){
+    if (((ship.position.x + 10 >= position.x - 10) && (ship.position.x - 20 <= position.x + 10)) &&
+    (ship.position.y + 10 >= position.y - 10) && (ship.position.y - 20 <= position.y + 10)){
+      
+    }
+  } //end of getUpgrade
+  
+  
+  void selectUpgrade(){
+    int sel;
+    sel = int(constrain(random (1, 3), 1, 2));
+    
+    if (sel == 1){
+      speedBuff = true;
+    }
+    if (sel == 2){
+      haveParry = true;
+    }
+  } //end of selectUpgrade
 } //end of class

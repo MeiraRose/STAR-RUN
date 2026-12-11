@@ -30,6 +30,8 @@ float leftDash = 0;
 float rightDash = 0;
 
 boolean parry = false;
+boolean haveParry = false;
+boolean speedBuff = false;
 
 void setup () {
   frameRate(120);
@@ -51,12 +53,12 @@ void draw () {
   if (spawn >= 140) {
     rocks.add(new Astroid());
     spawn = 0;
-  } else if (rocks.size() > 7) {
+  } else if (rocks.size() > 20) {
     rocks.remove(0);
   }
   
   //powerUps cooldown
-  if (frameCount % (1201 * pSpawnRng) >= (1200 * pSpawnRng)) {
+  if (frameCount % (1601 * pSpawnRng) >= (1600 * pSpawnRng)) {
     powers.add(new PowerUp()); //adding new powerup
 
     pSpawnRng = random (1.2, 1.8); //a bit of randomness for spawnrate
@@ -147,7 +149,7 @@ void keyPressed() {
   }
   
   //parry
-  if (key == 'f'){
+  if (((key == 'f') || (key == 'F')) && (haveParry == true)){
     parry = true;
   }
 } //end of keyPressed
