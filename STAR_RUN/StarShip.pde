@@ -47,6 +47,12 @@ class StarShip {
 
     triangle(12, -4, 12, 4, 25, 0); //middle black part
     triangle(12, -4, 12, 4, -25, 0);//middle black part
+    
+    //parry indicator
+    if (haveParry == true){
+      fill(0,255,180);
+      circle(10,0,5);
+    }
 
     //left dash indicator
     if ( leftDash == dashTimer) {
@@ -121,16 +127,17 @@ class StarShip {
 
   void trail() {
     for (int i = 0; i < trailLength; i++) {
-      if (speedBuff == true) {
+      if (haveSpeed == true) {
         stroke(0 + i, 90, 255 -i, trailLength -i);
-        line(-35 -i, -10, -35 -i, 10);
+        line(-i, -10, -i, 10);
         stroke(255, 255 -i);
         trailNL = 200;
-        line(-35 -i, -5 + i/((trailLength/3)+1), -35 -i, 5 - i/((trailLength/3)+1));
-      } else {
-        stroke(250-i, 0, 0, trailLength -i);
-        line(-35 -i, -10, -35 -i, 10);
+        line(-i, -5 + i/((trailLength/3)+1), -i, 5 - i/((trailLength/3)+1));
       }
+      //} else {
+      //  stroke(250-i, 0, 0, trailLength -i);
+      //  line(-35 -i, -10, -35 -i, 10);
+      //}
     }
   } //end of trail
 } // end of StarShip

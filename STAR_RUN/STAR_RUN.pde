@@ -12,9 +12,11 @@
  Left mouseClick --> dash up (left of ship dash)
  Right mouseClick --> dash down (right of ship dash)
  
- F --> Laser
+ F --> parry (can only be done after crossing the purple squares, indicated by green dot)
  
  *///==================================================================================
+PImage background;
+
 StarShip ship = new StarShip();
 
 ArrayList <Astroid> rocks;
@@ -33,7 +35,8 @@ int trailLength = 0;
 boolean parry = false;
 boolean haveParry = false;
 boolean giveParry = false;
-boolean speedBuff = false;
+//boolean speedBuff = false;
+boolean haveSpeed = true;
 
 boolean delete = false;
 
@@ -43,10 +46,13 @@ void setup () {
 
   rocks = new ArrayList <Astroid>();
   powers = new ArrayList <PowerUp>();
+  background = loadImage("space_background.png");
 }
 
 void draw () {
-
+  background.resize(width, height);
+  image(background, 0, 0);
+  
   spawn = spawn + 1;
   
   dashTimer = 800;
@@ -62,7 +68,7 @@ void draw () {
   }
   
   //powerUps cooldown
-  if (frameCount % (1601 ) >= (1600 )) {
+  if ((frameCount % 1600) == 0) {
     powers.add(new PowerUp()); //adding new powerup
   } else if (powers.size() > 10) {
     powers.remove(0); //despawn after 7 spawn
@@ -76,7 +82,7 @@ void draw () {
   translate(width/2, height/2);
   rotate(radians(angle)); //would be used spin the canvas but I left that out for this version
 
-  background (200);
+  
 
   //calling the functions for PowerUps
   for (int i = 0; i < powers.size(); i++) {
