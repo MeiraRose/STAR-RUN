@@ -1,58 +1,44 @@
 class PowerUp {
-  int lane = 2; //used to calculate which lane astroids should spawn in
+  int lane = 2;
   int pLane = 1;
-  
+
   float offsetRNG = 1;
   float variance = 1;
   color c = 1;
-  
+
   float baseSize = 30;
-  int numPoints = int(random(10,19));
-  
-  PVector position = new PVector(width/2 + 100, 0); //beggining position of astroids
-  PVector velocity = new PVector(random(-1.6, -1.4), 0); //velocity of astroids
+  int numPoints = int(random(10, 19));
+
+  PVector position = new PVector(width/2 + 100, 0);
+  PVector velocity = new PVector(random(-1.6, -1.4), 0);
 
   PVector acceleration = new PVector(-0.00001, 0);
-  //Scaling of the game, as the game goes on this scales the speed of astroids
 
   float [] numbers = new float[numPoints];
-  PowerUp(){
-        laneMath();
-    variance = random(1,2);
-    c = color(random(60), random(50), random(100));
 
-    for (int i = 0; i < numbers.length; i++){
+  PowerUp() {
+    laneMath();
+
+    for (int i = 0; i < numbers.length; i++) {
       numbers[i] = random(1.4, 2);
+      
     } //end of for loop
-
-  }
-    void display() {
+  } //end of constructor
+  
+  void display() {
 
     rectMode(CENTER);
     fill(240);
     rect(position.x, lane, 20, 80);
-    
-    //fill(255);
-    //circle(position.x, lane, 5); //debug tool: shows center of astroid
-    
   } //end of display
 
   void move() {
     position.add(velocity);
     velocity.add(acceleration);
-  }
+  } //end of move
 
   void laneMath() {
-
     int screenOffset = 300;
     lane = (200*(int(constrain(random (1, 4), 1, 3)))-100) - screenOffset;
-    
-    //Math to randomly select a "lane" or a third of the screen to spawn an astroid in,
-    //We get a constrained random number between 1 and 3, then add it to the function
-    // 200x - 100 to output the middle of each lane.
-
-    //lane 1 = 100 //with translate = -200
-    //lane 2 = 300 //with translate = 0
-    //lane 3 = 500 //with translate = 200
   } //end of laneMath
-}
+} //end of class

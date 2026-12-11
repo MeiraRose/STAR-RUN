@@ -9,7 +9,6 @@ class StarShip {
   } //end of constructor
 
   void display() {
-
     noStroke();
     fill(20);
 
@@ -25,7 +24,6 @@ class StarShip {
     fill(255);
 
     triangle(0, -8, 0, 8, 25, 0); // white lines
-
     triangle(1, -8, 1, 8, -30, 0);//white lines
 
     stroke(0);
@@ -37,27 +35,24 @@ class StarShip {
     fill(0);
 
     triangle(12, -4, 12, 4, 25, 0); //middle black part
-
     triangle(12, -4, 12, 4, -25, 0);//middle black part
 
     //left dash indicator
     if ( leftDash == dashTimer) {
-      fill(0, 220, 70);
+      fill(0, 220, 70); //green if dash is ready
       triangle(-18, -13, -12, -6, -5, -7);
     } else {
-      fill(150, 40, 80);
+      fill(150, 40, 80); //red if dash is not ready
       triangle(-18, -13, -12, -6, -5, -7);
     }
     //right dash indicator
     if (rightDash == dashTimer) {
-      fill(0, 220, 70);
+      fill(0, 220, 70); // green
       triangle(-18, 13, -12, 6, -5, 7);
     } else {
-      fill(150, 40, 80);
+      fill(150, 40, 80); // red
       triangle(-18, 13, -12, 6, -5, 7);
     }
-
-      //-18 13 -12 6 -5 7
     popMatrix();
   } //end of display
 
@@ -83,7 +78,7 @@ class StarShip {
   } //end of move
 
   void border() {
-    position.x = constrain(position.x, -270, 100);
-    position.y = constrain(position.y, -270, 270);
-  } //94 64
+    position.x = constrain(position.x, -270, 100); //constrain x
+    position.y = constrain(position.y, -270, 270); //constrain y
+  } //end of border
 } // end of StarShip

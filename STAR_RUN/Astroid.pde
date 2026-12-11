@@ -26,30 +26,37 @@ class Astroid {
 
   float [] numbers = new float[numPoints];
 
+
+
+
   Astroid () {
-    laneMath();
-    variance = random(1, 2);
+    laneMath(); //calling on lane math since everything after this point uses it
+    variance = random(1, 2); //makes astroid size random
+    
     c = color(random(60), random(50), random(100));
 
+    //Array of random numbers to use for the mesh generation
+    
     for (int i = 0; i < numbers.length; i++) {
       numbers[i] = random(1.4, 2);
+      
     } //end of for loop
   } //end of constructor
+
+
+
+
 
 
   void display(float shipX, float shipY) {
 
     pushMatrix();
-    translate(position.x, lane);
-
-    rotate(radians(frameCount/8));
+    translate(position.x, lane); //makes spin from center of nodes
+    rotate(radians(frameCount/8)); //spins the astroids
 
     generateMesh(shipX, shipY, 0, 0, numPoints, baseSize * variance);
 
-    fill(c);
     overlay(0, 0, numPoints, baseSize * variance);
-
-    
 
     popMatrix();
   } //end of display
@@ -59,24 +66,31 @@ class Astroid {
     velocity.add(acceleration);
 
     checkHit();
-
   }
 
   void laneMath() {
 
     int screenOffset = 300;
+    
     lane = (200*(int(constrain(random (1, 4), 1, 3)))-100) - screenOffset;
 
-    //Math to randomly select a "lane" or a third of the screen to spawn an astroid in,
-    //We get a constrained random number between 1 and 3, then add it to the function
-    // 200x - 100 to output the middle of each lane.
+    /* //==================================================================================
+    Math to randomly select a "lane" or a third of the screen to spawn an astroid in,
+    We get a constrained random number between 1 and 3, then add it to the function
+    200x - 100 to output the middle of each lane.
 
-    //lane 1 = 100 //with translate = -200
-    //lane 2 = 300 //with translate = 0
-    //lane 3 = 500 //with translate = 200
+    lane 1 = 100 //with translate = -200
+    lane 2 = 300 //with translate = 0
+    lane 3 = 500 //with translate = 200
+    */ //==================================================================================
   } //end of laneMath
 
-  /* //===================================================================================
+
+
+
+
+
+   /* //===================================================================================
    Mesh Generation
    generateMesh is used to get a random astroid shape everytime
    generateMesh takes an x and y position, as well as a number of nodes and a size,
@@ -100,6 +114,13 @@ class Astroid {
       float j = (int(((i)*numPoints)/TWO_PI));
       //println(i);
 
+      /* //========================================================================
+      spawning nodes is done by spawning two sets of nodes between each other
+      this is due to my experimentation while doing the hitboxes and
+      i discovered this way is better.
+      it helps with the debugging and is easier to change at any point
+      */ //========================================================================
+      
       if (j%2 == 1) {
         vertex(x, y);
       } else if (j%2 == 0) {
@@ -114,16 +135,33 @@ class Astroid {
     if (position.x <= 200) {
       int sX = int(shipX+300);
       int sY = int(shipY+300);
+
+      /* //=======================================================================
+      hitBox of the ship.
       
-      hitBoxF = get(sX + 10, sY);
-      hitBoxL = get(sX - 15, sY + 15);
-      hitBoxR = get(sX - 15, sY - 15);
+      the get function gets the specific pixel data at a designated point, I use
+      it here to test if the color of these three locations matches the key
+      */ //=======================================================================
+      
+      hitBoxF = get(sX + 10, sY); //front of the ship
+      hitBoxL = get(sX - 15, sY + 15); // right of ship
+      hitBoxR = get(sX - 15, sY - 15); // left of ship
     }
   } //end of generateMesh
 
+
+
+
+
+  /* //===========================================================================
+  overlay is the same exact code as generateMesh, the only difference is the color
+  because mesh uses a color key to know the hitBox, I need a way to overlay that color
+  with whatever color I want, there are better ways to do this but this was the easiest
+  to implement.
+  */ //===========================================================================
   void overlay(float xPos, float yPos, int numPoints, float size) {
     
-    beginShape(); //Begining to draw Astroid
+    beginShape();
 
     int thing = 0;
 
@@ -143,16 +181,24 @@ class Astroid {
         vertex(x, y);
       }
 
-      fill(c);
+      fill(c); //using the random color from the constructor
     } //end of for loop
-
     endShape(CLOSE); // ends drawing of Astroid
   } // end of overlay
-
+  
+  
+  
+  
+  /* //==========================================================================
+  compare colorkey with color on hitbox, if true set hit to true
+  
+  more accurately the key is a specific pixel data I test for
+  the pixel data is -65536 or (255,0,0); 
+  */ //==========================================================================
+  
   void checkHit () {
     if (( -65536 == hitBoxF) || (-65536 == hitBoxL) || (-65536 == hitBoxR)) {
       hit = true;
     }
-    
   } // end of checkHit
 } //end of class
