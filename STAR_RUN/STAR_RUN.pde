@@ -33,12 +33,13 @@ float rightDash = 0;
 int trailLength = 0;
 
 boolean parry = false;
-boolean haveParry = false;
+boolean haveParry = true;
 boolean giveParry = false;
 //boolean speedBuff = false;
 boolean haveSpeed = true;
 
 boolean delete = false;
+int hitT =0;
 
 void setup () {
   frameRate(120);
@@ -90,27 +91,33 @@ void draw () {
     p.display();
     p.move();
   } 
-
+  
+   // StarShip function calls
+  ship.display();
+  ship.move();
+  ship.acceleration.y = 0;
+  ship.acceleration.x = 0;
+  
   //calling the functions for Astroids
   for (int i = 0; i < rocks.size(); i++) {
     Astroid r = rocks.get(i);
     r.display(ship.position.x, ship.position.y);
     r.move();
 
-    //debug tool; if collision is true make a circle
+    //big death boom
     if (r.hit == true) {
-      fill(255, 0, 0);
-      circle(r.position.x, r.lane, 10);
-      r.hit = false;
+      hitT = constrain(hitT + 15, 0, 1500);
+      
+      fill(200, 0, 20);
+      circle(ship.position.x, ship.position.y, hitT);
+      
+      if (hitT == 1500){
+        
+        hitT = 0;
+        r.hit = false;
+      }
     }
   } //end of astroid function call for loop
-
-  // StarShip function calls
-  ship.display();
-  ship.move();
-  ship.acceleration.y = 0;
-  ship.acceleration.x = 0;
-
   popMatrix();
 }
 
