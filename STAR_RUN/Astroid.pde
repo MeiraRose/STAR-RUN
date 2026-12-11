@@ -18,10 +18,10 @@ class Astroid {
   float baseSize = 30;
   int numPoints = int(random(10, 19));
 
-  PVector position = new PVector(width/2 + 100, 0); //beggining position of astroids
+  PVector position = new PVector(width/2 + 300, 0); //beggining position of astroids
   PVector velocity = new PVector(random(-1.6, -1.4), 0); //velocity of astroids
 
-  PVector acceleration = new PVector(-0.0001, 0);
+  PVector acceleration = new PVector(-0.005,0);
   //Scaling of the game, as the game goes on this scales the speed of astroids
 
   float [] numbers = new float[numPoints];
@@ -42,7 +42,7 @@ class Astroid {
     pushMatrix();
     translate(position.x, lane);
 
-    rotate(radians(frameCount/8 * velocity.x));
+    rotate(radians(frameCount/8));
 
     generateMesh(shipX, shipY, 0, 0, numPoints, baseSize * variance);
 
@@ -59,6 +59,7 @@ class Astroid {
     velocity.add(acceleration);
 
     checkHit();
+
   }
 
   void laneMath() {
@@ -151,9 +152,6 @@ class Astroid {
   void checkHit () {
     if (( -65536 == hitBoxF) || (-65536 == hitBoxL) || (-65536 == hitBoxR)) {
       hit = true;
-      println("true");
-    } else {
-      println("false");
     }
     
   } // end of checkHit

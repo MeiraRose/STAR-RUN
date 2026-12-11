@@ -21,6 +21,11 @@ float angle = 0;
 float spawn = 1;
 float pSpawnRng = 1;
 
+float dashTimer = 0;
+
+float leftDash = 0;
+float rightDash = 0;
+
 void setup () {
   frameRate(120);
   size (600, 600);
@@ -41,6 +46,11 @@ void setup () {
 void draw () {
 
   spawn = spawn + 1;
+  
+  dashTimer = 500;
+
+  leftDash = constrain(leftDash + 1, 0, dashTimer);
+  rightDash = constrain(rightDash + 1, 0, dashTimer);
 
   if (spawn >= 140) {
     rocks.add(new Astroid());
@@ -51,8 +61,8 @@ void draw () {
 
   if (frameCount % (1201 * pSpawnRng) >= (1200 * pSpawnRng)) {
     powers.add(new PowerUp());
-    
-    
+
+
     pSpawnRng = random (1.2, 1.8);
     println(pSpawnRng);
   } else if (powers.size() > 7) {
@@ -79,31 +89,59 @@ void draw () {
     Astroid r = rocks.get(i);
     r.display(ship.position.x, ship.position.y);
     r.move();
-    
+
     if (r.hit == true) {
       fill(255, 0, 0);
       circle(r.position.x, r.lane, 10);
       r.hit = false;
     }
-    
   }
 
   ship.display();
   ship.move();
   ship.acceleration.y = 0;
   ship.acceleration.x = 0;
-  
+
   //println(ship.velocity.y);
 
   popMatrix();
 }
 
 void mouseClicked() {
-  //angle = angle + 5;
+
+  if ((mouseButton == LEFT) && ( leftDash == dashTimer)) {
+    ship.position.y = ship.position.y - 10;
+    ship.velocity.y = -2;
+
+    leftDash = 0;
+  }
+  if ((mouseButton == RIGHT) && (rightDash == dashTimer)) {
+    ship.position.y = ship.position.y + 10;
+    ship.velocity.y = +2;
+
+    rightDash = 0;
+  }
 }
 
+void keyPressed() {
 
+  //go left of ship
+  if ((key == 'w') || (key == 'W')) {
+    ship.acceleration.y = constrain(ship.acceleration.y - 0.2, -0.4, 0);
+  }
+  //go right of ship
+  if ((key == 's') || (key == 'S')) {
+    ship.acceleration.y = constrain(ship.acceleration.y + 0.2, 0, 0.4);
+  }
+  //go backwards of ship
+  if ((key == 'a') || (key == 'A')) {
+    ship.acceleration.x = constrain(ship.acceleration.x - 0.2, -0.4, 0);
+  }
+  //go forwards of ship
+  if ((key == 'd') || (key == 'D')) {
+    ship.acceleration.x = constrain(ship.acceleration.x + 0.2, 0, 0.4);
+  }
+} //end of keyPressed
 
 void keyReleased() {
-  
 } //end of keyReleased

@@ -6,26 +6,47 @@ class StarShip {
   PVector acceleration = new PVector(0, 0); //movement will be done through acceleration
 
   StarShip() {
+    
   } //end of constructor
 
   void display() {
 
     noStroke();
-    fill(255);
-
+    fill(20);
 
     float xpos = position.x;
     float ypos = position.y;
 
-    triangle(xpos - 20, ypos - 20,
-      xpos - 20, ypos + 20,
-      xpos + 20, ypos);
+    pushMatrix();
+    translate(xpos, ypos);
+
+    triangle(-20, -20, -20, +20, +20, 0);
+
+    fill(255);
+
+    triangle(0, -8, 0, 8, 25, 0);
+
+    triangle(1, -8, 1, 8, -30, 0);
+
+    stroke(0);
+
+    line(22, 0, -28, 0);
+
+    noStroke();
+
+    fill(0);
+
+    triangle(12, -4, 12, 4, 25, 0);
+
+    triangle(12, -4, 12, 4, -25, 0);
+
+    popMatrix();
   } //end of display
 
   void move() {
-    
+
     border();
-    
+
     position.add(velocity);
     velocity.add(acceleration);
 
@@ -48,24 +69,3 @@ class StarShip {
     position.y = constrain(position.y, -270, 270);
   } //94 64
 } // end of StarShip
-
-void keyPressed() {
-
-  //go left of ship
-  if ((key == 'w') || (key == 'W')) {
-    ship.acceleration.y = constrain(ship.acceleration.y - 0.2, -0.4, 0);
-  }
-
-  //go right of ship
-  if ((key == 's') || (key == 'S')) {
-    ship.acceleration.y = constrain(ship.acceleration.y + 0.2, 0, 0.4);
-  }
-  //go backwards of ship
-  if ((key == 'a') || (key == 'A')) {
-    ship.acceleration.x = constrain(ship.acceleration.x - 0.2, -0.4, 0);
-  }
-  //go forwards of ship
-  if ((key == 'd') || (key == 'D')) {
-    ship.acceleration.x = constrain(ship.acceleration.x + 0.2, 0, 0.4);
-  }
-} //end of keyPressed
