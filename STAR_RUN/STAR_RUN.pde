@@ -116,6 +116,7 @@ void draw () {
 
         if (hitT == 500) {
           inPlay = false;
+          rocks.remove(i);
           hitT = 0;
           r.hit = false;
         }
