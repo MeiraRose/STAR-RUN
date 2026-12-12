@@ -195,7 +195,8 @@ class Astroid {
   */ //==========================================================================
   
   void checkHit () {
-    if (( -65536 == hitBoxF) || (-65536 == hitBoxL) || (-65536 == hitBoxR)) {
+    if ((( -65536 == hitBoxF) || (-65536 == hitBoxL) || (-65536 == hitBoxR))
+    && (hit == false)){
       hit = true;
     }
     
